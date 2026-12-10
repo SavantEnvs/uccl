@@ -1,0 +1,11 @@
+project: savantenvs/uccl
+target: epoll_server
+
+cmds:
+  - cmd: /mayhem/mayhem/build/fuzz_epoll_server
+    libfuzzer: true
+    timeout: 5
+
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/epoll_server/testsuite
